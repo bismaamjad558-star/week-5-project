@@ -2,10 +2,10 @@
   "name": "week5-project",
   "version": "1.0.0",
   "type": "module",
-  "main": "app.js",
+  "main": "App.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js",
+    "start": "node App.js",
+    "dev": "nodemon App.js",
     "migrate:create": "node-pg-migrate create",
     "migrate:up": "node-pg-migrate up",
     "migrate:down": "node-pg-migrate down"
