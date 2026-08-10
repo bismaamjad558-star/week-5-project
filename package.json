@@ -11,6 +11,7 @@
     "migrate:down": "node-pg-migrate down"
   },
   "dependencies": {
+    "@vercel/node": "^5.9.7",
     "dotenv": "^17.4.2",
     "express": "^4.21.2",
     "pg": "^8.22.0",
