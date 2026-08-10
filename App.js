@@ -8,6 +8,7 @@ dotenv.config();
 
 const app = express();
 
+// Middleware
 app.use(express.json());
 
 // Database Connection Test
@@ -29,15 +30,19 @@ app.get("/api-docs.json", (req, res) => {
   res.json(swaggerSpec);
 });
 
-// Swagger UI
+// Swagger UI (CDN Version)
 app.get("/api-docs", (req, res) => {
   res.send(`
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Swagger UI</title>
-  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 5 API Documentation</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
 </head>
+
 <body>
   <div id="swagger-ui"></div>
 
@@ -45,7 +50,7 @@ app.get("/api-docs", (req, res) => {
   <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js"></script>
 
   <script>
-    window.onload = function () {
+    window.onload = () => {
       SwaggerUIBundle({
         url: "/api-docs.json",
         dom_id: "#swagger-ui",
@@ -62,10 +67,13 @@ app.get("/api-docs", (req, res) => {
   `);
 });
 
-const PORT = process.env.PORT || 3000;
+// Start Server (Local Only)
+if (process.env.NODE_ENV !== "production") {
+  const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`✅ Server running on port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`✅ Server running on port ${PORT}`);
+  });
+}
 
 export default app;
