@@ -8,7 +8,6 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
 app.use(express.json());
 
 // Database Connection Test
@@ -30,14 +29,14 @@ app.get("/api-docs.json", (req, res) => {
   res.json(swaggerSpec);
 });
 
-// Swagger UI (CDN Version)
+// Swagger UI
 app.get("/api-docs", (req, res) => {
   res.send(`
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Week 5 API Documentation</title>
-  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+  <title>Swagger UI</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
 </head>
 <body>
   <div id="swagger-ui"></div>
@@ -46,7 +45,7 @@ app.get("/api-docs", (req, res) => {
   <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js"></script>
 
   <script>
-    window.onload = () => {
+    window.onload = function () {
       SwaggerUIBundle({
         url: "/api-docs.json",
         dom_id: "#swagger-ui",
